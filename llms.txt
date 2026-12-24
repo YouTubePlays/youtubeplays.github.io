@@ -1,0 +1,33 @@
+# JoyConESP
+
+> JoyConESP turns an original ESP32 board into a wireless Nintendo Switch controller. JoyConESP Companion, a free Windows app, installs the board's firmware and lets you play with a PC keyboard, mouse or gamepad. It also supports macros and amiibo backups.
+
+JoyConESP is an independent project and is not affiliated with Nintendo.
+
+- Runs on: Windows 10 or 11, 64-bit. No macOS or Linux version.
+- Price: free.
+- Hardware: an original ESP32 with Bluetooth Classic (ESP32-WROOM-32, ESP32-WROVER, ESP32-DevKitC, NodeMCU-32S) and a USB data cable.
+- Boards that do not work: ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2.
+- The Switch sees the board as: Pro Controller, Joy-Con (L) or Joy-Con (R).
+- Inputs: keyboard, mouse, and Xbox, Switch Pro, PlayStation or most other USB and Bluetooth gamepads.
+- Connection: PC to board over USB; board to Switch over Bluetooth Classic. Nothing is installed on the Switch.
+- Limits: it can't wake a sleeping Switch, and Nintendo Switch 2 support hasn't been confirmed.
+
+## Documentation
+
+- [Full guide](https://youtubeplays.github.io/llms-full.txt): Setup, controls, macros, amiibo, device settings, troubleshooting and FAQ in one Markdown file
+- [Home page](https://youtubeplays.github.io/): Overview with screenshots
+- [Setup steps](https://youtubeplays.github.io/#setup): Six steps from plugging in the board to playing
+- [Hardware](https://youtubeplays.github.io/#hardware): Which ESP32 boards work
+- [Troubleshooting](https://youtubeplays.github.io/#troubleshooting): Fixes for common problems
+- [FAQ](https://youtubeplays.github.io/#faq): Short answers to common questions
+
+## Download
+
+- [Windows installer](https://github.com/MissionController/JoyConESP32-Releases/releases/latest/download/JoyConESP.Companion-win-Setup.exe): Latest version
+- [Releases](https://github.com/MissionController/JoyConESP32-Releases/releases/latest): Release notes and the portable .zip
+- [Report a problem](https://github.com/MissionController/JoyConESP32-Releases/issues): Issue tracker
+
+## Optional
+
+- [JoyConDroid](https://github.com/TeamJCD/JoyConDroid): The Android project the controller protocol was ported from
