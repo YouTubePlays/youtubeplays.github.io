@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://youtubeplays.github.io/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-dashboard-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-controls-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-mouse-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-gamepad-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-macros-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-amiibo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-device-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://youtubeplays.github.io/assets/screenshots/espcon-setup-1600.webp</image:loc></image:image>
+  </url>
+</urlset>

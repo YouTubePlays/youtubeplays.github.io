@@ -1,0 +1,297 @@
+# ESPCon
+
+> ESPCon turns an original ESP32 board into a wireless Nintendo Switch controller. The free ESPCon app for Windows installs the board's firmware and lets you play with a PC keyboard, mouse or gamepad. The paid ESPCon Pro licence adds playing macros and tapping amiibo backups.
+
+Home page: https://youtubeplays.github.io/
+Download: https://github.com/YouTubePlays/youtubeplays.github.io/releases/latest/download/ESPCon-Setup.exe
+Releases: https://github.com/YouTubePlays/youtubeplays.github.io/releases/latest
+
+## Key facts
+
+- Runs on: Windows 10 or 11, 64-bit. No macOS or Linux version.
+- Price: the app and firmware are free. Playing macros and tapping amiibo need ESPCon Pro, a paid licence that belongs to one board. Test licences are available by email; the address is shown as a picture at https://youtubeplays.github.io/#test-licence
+- Hardware: an original ESP32 with Bluetooth Classic (ESP32-WROOM-32, ESP32-WROVER, ESP32-DevKitC, NodeMCU-32S) and a USB data cable.
+- Suggested board: Freenove ESP32-WROOM board, model FNK0090: https://link.amazon/B0cY2ReRp (paid Amazon affiliate link)
+- Boards that do not work: ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2.
+- The Switch sees the board as: Pro Controller, Joy-Con (L) or Joy-Con (R).
+- Inputs: keyboard, mouse, and Xbox, Switch Pro, PlayStation or most other USB and Bluetooth gamepads.
+- Connection: PC to board over USB; board to Switch over Bluetooth Classic. Nothing is installed on the Switch.
+- Limits: it can't wake a sleeping Switch, and Nintendo Switch 2 support hasn't been confirmed.
+
+## ESPCon: user guide
+
+Play your Nintendo Switch with a PC keyboard, mouse or gamepad. A small ESP32 board plugs into your PC's USB port
+and connects to the Switch over Bluetooth. The Switch sees it as a Pro Controller or a Joy-Con. The companion app
+sets up the board, keeps its firmware current, sends it your input, and loads your amiibo.
+
+### What you need
+
+- **An original ESP32 board** with Bluetooth Classic, such as an ESP32-WROOM-32, ESP32-DevKitC or NodeMCU-32S.
+  ESP32-S2, S3, C3, C6 and H2 boards **won't work**: they have no Bluetooth Classic.
+- **A USB data cable.** Some cables only carry power. If the board never shows up, try another cable.
+- **Windows 10 or 11** (64-bit). No admin rights are needed.
+- **Your Switch**, awake and nearby.
+
+### Install
+
+Download `ESPCon-Setup.exe` from the project's GitHub releases and run it. The app installs for
+your user account and starts. If Windows shows "Windows protected your PC", click **More info → Run anyway**. This
+appears for installers that aren't code-signed yet.
+
+The app updates itself. New versions download in the background, and **Restart to update** appears on the
+Dashboard.
+
+### First-time setup (about 5 minutes)
+
+1. **Connect your board.** Plug it in. It appears in the list, usually as "USB-SERIAL CH9102", "CP210x" or
+   "CH340". If it shows **Driver problem**, click the link to install the USB driver, then replug the board.
+2. **Check.** The app talks to the board and finds out what's on it:
+   - *ESPCon firmware*: if it's up to date, setup skips ahead;
+   - *a blank or other ESP32*: you install the firmware next;
+   - *an ESP32 without Bluetooth Classic*: this board can't work; use another one.
+3. **Install firmware.** This takes about a minute. The firmware ships with the app, so no internet is needed,
+   and every package is signature-checked before it's written. If installing can't start, hold the board's
+   **BOOT** button, tap **EN/RESET**, and click **Retry** while still holding BOOT. You can't break the board:
+   if anything fails, just try again.
+4. **Choose a controller type.** **Pro Controller** suits almost every game. Pick a single left or right Joy-Con
+   only if a game needs one.
+5. **Pair with your Switch.** On the Switch, open **Controllers → Change Grip/Order** and wait. The board pairs by
+   itself, and the player lights appear in the app. Later it reconnects automatically whenever the Switch is
+   awake.
+6. **Choose your controls.** Pick a starting layout: *Keyboard & Mouse*, *Mouse aiming (motion)*, *Gamepad (Xbox layout)* or *Keyboard only (platformer)*.
+   You can change everything later.
+
+### Playing
+
+- **Capture** decides where your keyboard and mouse go. When it's **on**, mapped keys and the mouse control the
+  Switch. When it's **off**, they work on your PC as usual. Toggle it with **Ctrl+Alt+F12** (you can change
+  this in Settings), the Dashboard switch, or the tray icon. A small "Capturing" badge shows while it's on.
+- Gamepads (Xbox, Switch Pro, PlayStation and most other USB or Bluetooth pads) always pass through. Switch
+  rumble plays on Xbox-compatible ones.
+- **Controller card** on the Dashboard (also in the tray icon's **Switch** menu):
+  - **Plays as** switches the board between Pro Controller, Joy-Con (L) and Joy-Con (R). The board restarts,
+    and you pair it again from Change Grip/Order on the Switch.
+  - **Held** (Joy-Con only): *Sideways, on its own* turns your keyboard and gamepad controls to fit one
+    sideways Joy-Con. The stick is rotated, the face buttons and D-pad land where you expect, L/ZL press SL
+    and R/ZR press SR, so L+R is the SL+SR that Change Grip/Order asks for. *Upright* sends them unchanged,
+    for using the board as one half of a pair with another Joy-Con.
+  - **Disconnect** drops the board from the Switch and keeps it off until you press **Connect** (or restart
+    the board). Needs firmware 1.0.2.
+- Your keyboard is never stuck. The capture shortcut always works, and **Ctrl+Alt+Del** or locking the PC
+  releases everything.
+- Close the window and the app keeps running in the notification area (tray). Quit from the tray icon's menu.
+
+### Controls page
+
+Every Switch button, stick direction and app shortcut has a row. Click **Add**, then press the key, mouse button
+or gamepad button you want. Click a bound key for options:
+
+- **Hold**: pressed while you hold the key (the default).
+- **Toggle**: press once to hold the button, press again to release it.
+- **Turbo**: rapid presses while held, 5–20 a second.
+- **Remove**.
+
+A ⚠ on a key means it also presses something else. That's allowed, so one key can press two buttons.
+
+Gamepad buttons press the matching Switch button without any binding. Bind a gamepad button here (or to a
+stick direction, macro or shortcut) and it does only what you bound it to: bind the bottom face button to
+*A* and it presses A, no longer B. Remove the binding and it presses its usual button again.
+Some controllers have buttons with no standard meaning, such as Home on some Bluetooth pads. They show as
+*Gamepad button 17* and so on, and press nothing until you bind them (or run **Set up buttons…**).
+
+- **Profiles:** the built-in layouts are read-only templates. Use **Duplicate** to make your own copy. Switch
+  profiles from the Dashboard, the tray, or a "Next profile" key. **Export** a profile to share it as a
+  `.json` file; others **Import** it.
+- **Mouse tab:** choose whether mouse movement moves the right stick (camera), the left stick, or
+  **Motion**, which aims like tilting a real controller for gyro-aiming games. Adjust sensitivity,
+  smoothing, the small-movement boost and the acceleration curve.
+- **Sticks tab:** set the walk speed (used while the *Walk* key is held), smooth start, and diagonal
+  normalisation.
+- **Gamepad tab:** dead zone, rumble, and how your gamepad is read:
+  - **Sticks:** send each stick to the left stick, the right stick, the D-pad, or nowhere, and invert either
+    axis. If a stick moves the wrong way or not at all (common on generic USB and Bluetooth pads), click
+    **Set up axes…** and push the stick all the way right, left, up and down, letting it go back to the
+    middle each time. The app finds the axes it uses and remembers them for that model of controller in every
+    profile. **Reset axes** goes back to automatic. Xbox controllers don't need this.
+  - **Buttons:** *Match button positions* picks what the face buttons press when they aren't bound (Xbox A as
+    Switch B, by position, or as A, by label). To change a single button, bind it on the Buttons tab.
+    If a button presses the wrong thing or nothing at all, click **Set up buttons…** and press each button
+    when asked (**Skip** the ones your controller doesn't have). Like the stick set-up, it's saved for that
+    model of controller in every profile. With several controllers connected, press a button on the one you
+    want first, so the app shows it.
+- **Shortcuts and macros tab:** keys for capture on/off, next/previous profile, tap/remove amiibo, walk,
+  recenter motion aim, release everything, and your macros.
+
+### Macros
+
+On the **Macros** page, click **Record**, play the moves, then click **Stop**. Turn capture on first if you
+record with the keyboard. You can also build a macro step by step with **Add press** and **Add pause**. Edit
+each step's duration, reorder steps, and choose:
+
+- **Once**: plays it through.
+- **WhileHeld**: plays while the key is held.
+- **Toggle**: press to start, press again to stop.
+
+Set a repeat count; 0 means until stopped. **Test on the Switch** plays the macro right away. Click **Bind to a
+key…** and press the key, mouse button or gamepad button that should play it; the keys it plays on are shown
+under the button. Change or remove them on the Controls page, under **Shortcuts and macros**.
+
+Playing macros on the Switch needs [ESPCon Pro](#espcon-pro). Recording and editing them is free.
+
+### Amiibo
+
+Import your amiibo dumps on the **Amiibo** page: drop `.bin` files onto the page, or click **Import**. The app
+needs encrypted 540-byte NTAG215 dumps of figures you own, as made by common amiibo backup tools.
+
+- **Tap** puts the selected amiibo on the board's virtual reader. Use it when a game asks you to touch an
+  amiibo, then click **Remove from reader**.
+- **Use for shortcut** (★) picks the amiibo that the *Tap / remove amiibo* key uses. With **Tap automatically
+  when a game asks** turned on, the ★ amiibo is placed on the reader as soon as a game starts scanning.
+- If a game saves data to the amiibo, the app keeps it in your library, along with the last 5 versions as
+  backups.
+- The amiibo reader is part of the Pro Controller and the right Joy-Con.
+- Tapping amiibo needs [ESPCon Pro](#espcon-pro). Importing and organising the library is free.
+
+### ESPCon Pro
+
+ESPCon is free. ESPCon Pro adds **playing macros** and **tapping amiibo**. A licence belongs to one board
+and is stored on it, so the board stays Pro on any PC. It needs board firmware 1.0.4 or newer.
+
+- **Activate:** connect the board, open **Licence**, enter the key from your purchase email and click
+  **Activate**. One key works on as many boards as you bought; activating the same board again is free.
+- **Licence file:** if you were sent a `.lic` file, click **Import…**. A file only works on the board it
+  was made for.
+- **Moving to another board:** click **Remove…** on the old board first. That frees the activation for
+  the new one.
+- The app keeps a copy of each licence in `%APPDATA%\ESPCon\licences` and puts it back on the board if
+  the board was erased.
+
+### Device page
+
+- Shows the firmware version, Bluetooth state and player number.
+- **Install firmware updates.** The app tells you when one is available and never installs one without
+  asking. You can also install a `.jcfw` file you downloaded.
+- **Change the controller type:** click Pro Controller, Joy-Con (L) or Joy-Con (R) and confirm. The board
+  restarts as the new controller; pair it again afterwards.
+- **Disconnect / Connect** the board from the Switch without unplugging it.
+- **Change the controller colours** the Switch shows.
+- **Reset the board.** It forgets the Switch pairing and the board's settings; use it to pair with a
+  different Switch.
+- See the board's live log. Copy or save it for bug reports.
+- **Wi-Fi web interface:** older firmware had one. It's off by default now that the app does everything. You can
+  turn it on here if you want to use the board from a phone.
+
+### Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| The board isn't listed | Use a data cable and another USB port. Install the driver the app suggests (CH9102/CH340: WCH, CP210x: Silicon Labs). |
+| "COM… is in use by another program" | Close Arduino IDE, PuTTY, other serial monitors or esptool. |
+| Installing firmware can't start | Hold **BOOT**, tap **EN/RESET**, click **Retry** while holding BOOT. |
+| Installing fails halfway | Click **Retry**. The app automatically retries at a slower speed. Bad cables are the usual cause. |
+| The Switch doesn't connect | Wake the Switch: the board **can't wake a sleeping Switch**, because only Nintendo's own controllers can. On the Switch, open Change Grip/Order once. If it still won't connect, use Device → **Reset…** and pair again. |
+| Keys type into other apps while playing | Settings → turn on "Keep mapped keys away from other apps". |
+| The mouse pointer escapes the window | Settings → turn on "Lock the mouse pointer while capturing". |
+| A gamepad stick moves the wrong way or does nothing | Controls → Gamepad → **Set up axes…** on that stick. |
+| A gamepad button presses the wrong thing, or Home does nothing | Controls → Gamepad → **Set up buttons…**. |
+| The camera only turns with fast mouse movement | Controls → Mouse → raise **Small-movement boost**. |
+| A game doesn't react to the amiibo | Make sure the controller type is Pro Controller or right Joy-Con, and tap the amiibo when the game shows the "touch amiibo" screen. |
+
+**Reporting a problem.** Use About → **Save diagnostics…**. It saves a zip with logs, settings and board
+information, but not your amiibo. Attach it to an issue on GitHub. Turn on Settings → **Detailed logging** first
+for the most useful logs.
+
+### Your data
+
+Settings, profiles and amiibo are stored in `%APPDATA%\ESPCon`. Logs and downloads are in
+`%LOCALAPPDATA%\ESPCon`. Uninstalling the app (Windows Settings → Apps) keeps your data. Delete those
+folders to remove it as well. Versions up to 1.0.17, called JoyConESP Companion, used `JoyConESP` folders; the app moves them to `ESPCon` the first time it starts.
+
+## Default layouts
+
+| Nintendo Switch | Keyboard & Mouse | Keyboard only |
+|---|---|---|
+| Left stick | W A S D | Arrow keys |
+| Right stick (camera) | Mouse movement | Not bound |
+| A | E | C |
+| B | Space | Z |
+| X | R or Tab | V |
+| Y | Q | X |
+| L | Left Shift | A |
+| R | Left Ctrl | S |
+| ZL | Right click or F | Q |
+| ZR | Left click | W |
+| D-pad | Arrow keys; wheel for up and down | Not bound |
+| Left stick press | C | Not bound |
+| Right stick press | Middle click | Not bound |
+| Plus | Esc | Enter |
+| Minus | Backspace | Right Shift |
+| Home | H | Not bound |
+| Capture | P | Not bound |
+| Walk (half stick) | Left Alt | Not bound |
+
+## Frequently asked questions
+
+### Can I use a keyboard and mouse on Nintendo Switch?
+
+Yes. ESPCon turns your PC's keyboard and mouse input into controller input and sends it to an ESP32 board over USB. The board connects to the Switch over Bluetooth as a Pro Controller or Joy-Con, so games see a normal controller.
+
+### Which ESP32 board do I need?
+
+You need an original ESP32 with Bluetooth Classic, such as an ESP32-WROOM-32, ESP32-WROVER, ESP32-DevKitC or NodeMCU-32S. ESP32-S2, S3, C3, C6 and H2 boards don't work because they lack Bluetooth Classic. We suggest the Freenove ESP32-WROOM board, model FNK0090.
+
+### Do I need to modify my Switch?
+
+No. Nothing is installed on the console. The board pairs from the normal Controllers, Change Grip/Order screen.
+
+### Do I need programming or soldering skills?
+
+No. The app installs the firmware over USB, and playing from a PC needs no wiring. Buttons and sticks can be wired to the board, but that is optional.
+
+### Can I use an Xbox or PlayStation controller on Nintendo Switch?
+
+Yes. Connect the controller to your PC by USB or Bluetooth, and the app passes its input to the Switch. Rumble works on Xbox-compatible controllers.
+
+### Does ESPCon support amiibo?
+
+Yes. You can import encrypted 540-byte NTAG215 backups of figures you own and tap them when a game asks. Tapping needs an ESPCon Pro licence, and works when the board acts as a Pro Controller or a right Joy-Con. The app doesn't include any amiibo data.
+
+### Can it wake a sleeping Switch?
+
+No. A sleeping Switch doesn't answer the board. Wake the console with its power button, and the board reconnects within a few seconds.
+
+### Does it work with Nintendo Switch 2?
+
+Switch 2 support hasn't been confirmed. ESPCon is built for and tested on Nintendo Switch.
+
+### Why does Windows warn me about the installer?
+
+The installer isn't code-signed yet, so Windows may show "Windows protected your PC". If you downloaded it from the project's GitHub releases, select More info, then Run anyway.
+
+### Can flashing break my ESP32 board?
+
+The app can't overwrite the chip's built-in bootloader. If an install fails or the cable comes out, plug the board back in and install again.
+
+### Does it run on macOS or Linux?
+
+No. The ESPCon app needs 64-bit Windows 10 or 11. The board also has an optional touch controller web page for phones, which is off by default.
+
+### Is ESPCon the same app as JoyConESP Companion?
+
+Yes. JoyConESP Companion was renamed ESPCon in version 1.0.18. Your settings, profiles and amiibo move over the first time you start the new version. Versions before 1.0.20 can't update to it by themselves, so install it once with ESPCon-Setup.exe.
+
+### Is ESPCon free?
+
+Yes. The app, the board firmware and playing with a keyboard, mouse or gamepad are free. ESPCon Pro is a paid licence that adds playing macros on the Switch and tapping amiibo. A licence belongs to one board and is stored on it, so it works on any PC you plug the board into.
+
+### How can I test ESPCon Pro?
+
+Email us and ask for a test licence. The address is next to the download buttons on this page. Include your board ID, which the app shows on its Licence page while the board is connected. The board needs firmware 1.0.4 or newer.
+
+### Can I use it in online games?
+
+Check the rules first. Some games and tournaments don't allow keyboard and mouse adapters, turbo or macros, and following those rules is up to you.
+
+## Trademarks
+
+ESPCon is an independent project. It is not affiliated with, endorsed by or sponsored by Nintendo. Nintendo Switch, Joy-Con and amiibo are trademarks of Nintendo.
